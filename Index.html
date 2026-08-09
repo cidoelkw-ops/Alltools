@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Tools Nexus by peb</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #07060b;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: #0d0a14;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 50px rgba(186, 24, 27, 0.15);
+      padding-bottom: 40px;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: rgba(13, 10, 20, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-bar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .top-bar-sub {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #e2e8f0;
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .banner-container {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7) contrast(1.1);
+    }
+
+    .banner-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to top, #0d0a14, transparent);
+    }
+
+    .brand-section {
+      padding: 0 20px;
+      margin-top: -30px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-title-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      fill: #ff2a5f;
+    }
+
+    .brand-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(255, 42, 95, 0.6);
+    }
+
+    .brand-author {
+      font-size: 11px;
+      color: #64748b;
+      margin-left: 34px;
+      margin-bottom: 16px;
+    }
+
+    .status-card {
+      background: rgba(22, 16, 34, 0.7);
+      border: 1px solid rgba(255, 42, 95, 0.15);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2a5f, #7928ca);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(255, 42, 95, 0.4);
+      flex-shrink: 0;
+    }
+
+    .user-avatar svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+    }
+
+    .status-info {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+      font-size: 11px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #94a3b8;
+    }
+
+    .status-item svg {
+      width: 14px;
+      height: 14px;
+      fill: #ff2a5f;
+      flex-shrink: 0;
+    }
+
+    .status-value {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .vvip-tag {
+      background: linear-gradient(90deg, #ff2a5f, #f59e0b);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      box-shadow: 0 0 8px rgba(255, 42, 95, 0.5);
+    }
+
+    .battery-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .battery-fill {
+      width: 48%;
+      height: 100%;
+      background: #ff2a5f;
+    }
+
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 20px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+
+    .menu-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      background: rgba(22, 16, 34, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(255, 42, 95, 0.15);
+      border-color: #ff2a5f;
+      color: #ffffff;
+    }
+
+    .tab-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .section-header {
+      padding: 0 20px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-header svg {
+      width: 16px;
+      height: 16px;
+      fill: #ff2a5f;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 0 20px;
+    }
+
+    .tool-card {
+      background: rgba(22, 16, 34, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .tool-card:hover {
+      border-color: rgba(255, 42, 95, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .tool-icon-wrapper {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .tool-icon-wrapper svg {
+      width: 24px;
+      height: 24px;
+      fill: #ff2a5f;
+    }
+
+    .tool-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .tool-desc {
+      font-size: 10px;
+      color: #64748b;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 4px 14px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      font-family: 'Orbitron', sans-serif;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tool-btn svg {
+      width: 10px;
+      height: 10px;
+      fill: currentColor;
+    }
+
+    .tool-card.coming-soon {
+      opacity: 0.6;
+    }
+
+    .badge-cs {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 42, 95, 0.2);
+      border: 1px solid #ff2a5f;
+      color: #ff2a5f;
+      font-size: 8px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 400px;
+      background: #130d21;
+      border: 1px solid #ff2a5f;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 0 30px rgba(255, 42, 95, 0.3);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .modal-close svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .modal-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-title svg {
+      width: 20px;
+      height: 20px;
+      fill: #ff2a5f;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: #ff2a5f;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #ff2a5f, #7928ca);
+      border: none;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 42, 95, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .action-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .download-result {
+      margin-top: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-info {
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .dl-btn {
+      padding: 10px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #10b981;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .dl-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #ff2a5f;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+      z-index: 300;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <div class="icon-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 1L24 22H0L12 1Z"/></svg>
+        </div>
+        <div>
+          <div class="top-bar-title">Menu Informasi</div>
+          <div class="top-bar-sub">About Dev • Report Bug • Saluran</div>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="icon-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M6 8v8M18 6v12M3 11v2M21 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="icon-btn">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner-container">
+      <video class="banner-video" autoplay loop muted playsinline>
+        <source src="https://vt.tiktok.com/ZS4sJRYvS/" type="video/mp4">
+      </video>
+      <div class="banner-overlay"></div>
+    </div>
+
+    <div class="brand-section">
+      <div class="brand-title-box">
+        <svg class="brand-icon" viewBox="0 0 24 24"><path d="M11 15H6l7-14v8h5l-7 14v-8z"/></svg>
+        <div class="brand-name">All Tools Nexus</div>
+      </div>
+      <div class="brand-author">by peb</div>
+
+      <div class="status-card">
+        <div class="user-avatar">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="status-info">
+          <div class="status-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <span>NEGARA</span> <span class="status-value">Indonesia</span>
+          </div>
+          <div class="status-item">
+            <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+            <span>DEVICE</span> <span class="status-value">Android</span>
+          </div>
+          <div class="status-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.83 14.83L6.5 17.5l.67-8.33L15.5 6.5l-.67 8.33z"/></svg>
+            <span>BROWSER</span> <span class="status-value">Chrome</span>
+          </div>
+          <div class="status-item">
+            <svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.09-4-4L2 15.66z"/></svg>
+            <span>STATUS</span> <span class="status-value" style="color:#10b981;">Online</span>
+          </div>
+          <div class="status-badge">
+            <div class="battery-bar"><div class="battery-fill"></div></div>
+            <span style="font-size:10px; font-weight:700;">48%</span>
+            <span class="vvip-tag">VVIP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Tabs Navigation -->
+    <div class="menu-tabs">
+      <div class="tab-btn active" onclick="switchTab('downloaderTab', this)">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Downloader
+      </div>
+      <div class="tab-btn" onclick="switchTab('toolsTab', this)">
+        <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.4-2.4c.4-.4.4-1 0-1.3z"/></svg>
+        Tools
+      </div>
+      <div class="tab-btn" onclick="switchTab('makerTab', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        Maker
+      </div>
+      <div class="tab-btn" onclick="switchTab('vaultTab', this)">
+        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        Vault
+      </div>
+    </div>
+
+    <!-- TAB 1: DOWNLOADER -->
+    <div id="downloaderTab" class="tab-content active">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        <div class="section-title">Downloader Tools</div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- TikTok (Aktif & Anti Bug) -->
+        <div class="tool-card" onclick="openModal('tiktok')">
+          <div class="tool-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.56-1.31 1.55-1.28 2.55.02.82.42 1.61 1.08 2.11.83.62 1.95.73 2.9.36 1.02-.38 1.73-1.32 1.87-2.39.08-2.02.03-4.05.04-6.07 0-3.38-.01-6.76.01-10.14z"/></svg>
+          </div>
+          <div class="tool-name">TikTok</div>
+          <div class="tool-desc">Video, foto & audio (No Watermark)</div>
+          <div class="tool-btn" style="background:rgba(255,42,95,0.2); border-color:#ff2a5f; color:#ff2a5f;">
+            GET
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Instagram (Aktif & Anti Bug) -->
+        <div class="tool-card" onclick="openModal('instagram')">
+          <div class="tool-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <div class="tool-name">Instagram</div>
+          <div class="tool-desc">Download Reel & Post Foto/Video</div>
+          <div class="tool-btn" style="background:rgba(255,42,95,0.2); border-color:#ff2a5f; color:#ff2a5f;">
+            GET
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Terabox (Coming Soon) -->
+        <div class="tool-card coming-soon" onclick="showToast('Fitur Terabox Downloader Coming Soon!')">
+          <div class="badge-cs">SOON</div>
+          <div class="tool-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+          </div>
+          <div class="tool-name">Terabox Downloader</div>
+          <div class="tool-desc">Ambil file dari link share Terabox</div>
+          <div class="tool-btn">
+            FILE
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Komik (Coming Soon) -->
+        <div class="tool-card coming-soon" onclick="showToast('Fitur Komik Downloader Coming Soon!')">
+          <div class="badge-cs">SOON</div>
+          <div class="tool-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+          </div>
+          <div class="tool-name">Komik</div>
+          <div class="tool-desc">Baca manga, manhwa & manhua</div>
+          <div class="tool-btn">
+            READ
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TOOLS (COOMING SOON) -->
+    <div id="toolsTab" class="tab-content">
+      <div class="section-header">
+        <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+        <div class="section-title">Semua Tools</div>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card coming-soon" onclick="showToast('Fitur Tools Utama Coming Soon!')">
+          <div class="badge-cs">SOON</div>
+          <div class="tool-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <div class="tool-name">System Tools</div>
+          <div class="tool-desc">Fitur utilitas akan segera hadir</div>
+          <div class="tool-btn">VIEW</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTHER TAB PLACEHOLDERS -->
+    <div id="makerTab" class="tab-content">
+      <div class="section-header"><div class="section-title">Maker Tools</div></div>
+      <div class="tools-grid"><div class="tool-card coming-soon"><div class="badge-cs">SOON</div><div class="tool-name">Maker Coming Soon</div></div></div>
+    </div>
+
+    <div id="vaultTab" class="tab-content">
+      <div class="section-header"><div class="section-title">Vault Items</div></div>
+      <div class="tools-grid"><div class="tool-card coming-soon"><div class="badge-cs">SOON</div><div class="tool-name">Vault Coming Soon</div></div></div>
+    </div>
+
+  </div>
+
+  <!-- Modal Downloader -->
+  <div class="modal-overlay" id="downloadModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      
+      <div class="modal-title" id="modalHeaderTitle">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        <span id="platformName">Downloader</span>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="targetUrl" class="input-field" placeholder="Tempel link di sini..." />
+      </div>
+
+      <button class="action-btn" id="btnProcess" onclick="processDownload()">
+        PROSES DOWNLOAD
+      </button>
+
+      <div class="download-result" id="downloadResult">
+        <div class="result-info" id="mediaTitle">Media siap didownload!</div>
+        
+        <button id="dlMainBtn" onclick="directDownload(this.getAttribute('data-url'), 'video.mp4')" class="dl-btn">
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          DOWNLOAD FILE (UTAMA)
+        </button>
+
+        <button id="dlAudioBtn" onclick="directDownload(this.getAttribute('data-url'), 'audio.mp3')" class="dl-btn" style="border-color:#38bdf8; color:#38bdf8; background:rgba(56,189,248,0.1); display:none;">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          DOWNLOAD AUDIO (MP3)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Info Notifikasi</div>
+
+  <script>
+    let activePlatform = '';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function switchTab(tabId, btnElement) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+
+    function openModal(platform) {
+      activePlatform = platform;
+      document.getElementById('platformName').innerText = platform === 'tiktok' ? 'TikTok Downloader' : 'Instagram Downloader';
+      document.getElementById('downloadModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('downloadModal').style.display = 'none';
+      document.getElementById('downloadResult').style.display = 'none';
+      document.getElementById('targetUrl').value = '';
+    }
+
+    // Fungsi Pengunduhan Murni (Blob) tanpa Re-direct Link
+    async function directDownload(fileUrl, defaultFilename) {
+      if(!fileUrl) return;
+      showToast('Mengunduh media ke memori...');
+      
+      try {
+        const response = await fetch(fileUrl);
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobUrl;
+        a.download = defaultFilename;
+        document.body.appendChild(a);
+        a.click();
+        
+        window.URL.revokeObjectURL(blobUrl);
+        document.body.removeChild(a);
+        showToast('Download Selesai!');
+      } catch (e) {
+        // Fallback jika dikarenakan CORS (mencegah bug tidak merespon)
+        window.open(fileUrl, '_blank');
+      }
+    }
+
+    async function processDownload() {
+      const inputUrl = document.getElementById('targetUrl').value.trim();
+      const btn = document.getElementById('btnProcess');
+      const resultBox = document.getElementById('downloadResult');
+      const audioBtn = document.getElementById('dlAudioBtn');
+      const mainBtn = document.getElementById('dlMainBtn');
+
+      if (!inputUrl) {
+        showToast('Silakan tempelkan link dahulu!');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = 'MEMPROSES...';
+      resultBox.style.display = 'none';
+
+      try {
+        if (activePlatform === 'tiktok') {
+          const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(inputUrl)}`);
+          const data = await res.json();
+
+          if (data.code === 0 && data.data) {
+            document.getElementById('mediaTitle').innerText = data.data.title || 'Video TikTok';
+            
+            mainBtn.setAttribute('data-url', 'https://www.tikwm.com' + data.data.play);
+            audioBtn.setAttribute('data-url', 'https://www.tikwm.com' + data.data.music);
+            audioBtn.style.display = 'flex';
+
+            resultBox.style.display = 'flex';
+            showToast('Media siap diunduh!');
+          } else {
+            showToast('Gagal memproses URL TikTok!');
+          }
+        } 
+        else if (activePlatform === 'instagram') {
+          // Instagram Parser via API gratis
+          const res = await fetch(`https://api.vkrnot.com/api/instagram?url=${encodeURIComponent(inputUrl)}`);
+          const data = await res.json();
+
+          if (data && data.data) {
+            document.getElementById('mediaTitle').innerText = 'Instagram Media Target';
+            
+            const mediaLink = Array.isArray(data.data) ? data.data[0].url : data.data.url;
+            mainBtn.setAttribute('data-url', mediaLink);
+            audioBtn.style.display = 'none';
+
+            resultBox.style.display = 'flex';
+            showToast('Media IG ditemukan!');
+          } else {
+            showToast('Link IG tidak valid atau diprivat!');
+          }
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan jaringan/API!');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'PROSES DOWNLOAD';
+      }
+    }
+  </script>
+</body>
+</html>
